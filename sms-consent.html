@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS Consent (Client Intake Form) | Proponent Consulting</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;max-width:640px}
+.form label{display:block;font-weight:600;margin:14px 0 4px}
+.form input[type=text],.form input[type=tel],.form input[type=date]{width:100%;padding:9px;border:1px solid #c9ced6;border-radius:6px;font:inherit}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fafbfc}
+.check input{margin-top:5px;width:18px;height:18px;flex:none}
+.check span{font-weight:400}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.sig{border-bottom:1px solid #9aa1ad;height:34px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>SMS Consent</h1><p>Client intake form, text messaging section. Proponent Logistics LLC, d/b/a Proponent Consulting</p><nav><a href="index.html">Home</a><a href="terms.html">SMS Terms</a><a href="privacy.html">Privacy Policy</a></nav></div></header>
+<main class="wrap legal">
+<p>This is the text messaging consent section of the Proponent Consulting client intake form. New clients complete it when they engage the firm. Opting in is optional and is not required to receive our services.</p>
+<form class="form" onsubmit="return false;">
+  <label for="name">Client name</label>
+  <input type="text" id="name" name="name" placeholder="Full name">
+  <label for="biz">Business name (if any)</label>
+  <input type="text" id="biz" name="biz" placeholder="Business name">
+  <label for="mobile">Mobile phone number</label>
+  <input type="tel" id="mobile" name="mobile" placeholder="(555) 555-5555">
+  <label class="check" for="optin">
+    <input type="checkbox" id="optin" name="sms_optin">
+    <span>I agree to receive text messages from Proponent Consulting at the mobile number above about my engagement, including document requests, appointment reminders and account updates. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of service. See the <a href="terms.html">SMS Terms &amp; Conditions</a> and <a href="privacy.html">Privacy Policy</a>.</span>
+  </label>
+  <div class="row">
+    <div><label>Client signature</label><div class="sig"></div></div>
+    <div><label for="date">Date</label><input type="date" id="date" name="date"></div>
+  </div>
+</form>
+<h3>Other ways clients opt in</h3>
+<p>Clients may also give consent verbally when engaging the firm, or by texting us first. In each case they receive the same disclosures: message frequency varies, message and data rates may apply, and they can reply STOP to opt out or HELP for help. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</p>
+<h3>Contact</h3>
+<p>Proponent Logistics LLC, 539 W Commerce St, Ste 3578, Dallas, TX 75208-1953, USA<br>Phone: (469) 693-0080 &middot; Email: <a href="mailto:george@proponentconsulting.net">george@proponentconsulting.net</a></p>
+</main>
+<footer><div class="wrap"><p>&copy; 2026 Proponent Logistics LLC</p><p><a href="index.html">Home</a><a href="terms.html">SMS Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></p></div></footer>
+</body>
+</html>

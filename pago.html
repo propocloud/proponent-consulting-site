@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pagar a Jorge | Proponent Consulting</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:600px;font-size:1.1rem}header .wrap,footer .wrap{max-width:600px}
+dl{margin:0}dt{color:var(--muted);font-size:.95rem;margin-top:14px}dd{margin:0;font-size:1.35rem;font-weight:700;overflow-wrap:anywhere}
+button{font:inherit;font-weight:700;min-height:48px;padding:8px 20px;margin-top:20px;border:0;border-radius:8px;background:var(--accent);color:#fff}
+ol{padding-left:22px;margin:26px 0 0}li{margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1 id="t">Pagar a Jorge</h1><p>Haga una transferencia a esta cuenta.</p></div></header>
+<main class="wrap">
+<p id="e" role="status">Buscando los datos.</p>
+<dl id="d"></dl>
+<button id="c" type="button" hidden>Copiar el número de cuenta</button>
+<ol>
+<li><span id="m">Pase el dinero</span> desde la aplicación de su banco.</li>
+<li id="r" hidden>En el comentario o concepto de la transferencia escriba <strong id="rv"></strong>. Así sabemos que el pago es suyo.</li>
+<li>Vuelva al WhatsApp y escríbale a Jorge "ya pagué", con el monto y el nombre de quien hizo la transferencia.</li>
+<li>El pago se revisa en el banco. No mande su clave ni su número de tarjeta.</li>
+</ol>
+</main>
+<footer><div class="wrap"><p>Jorge es un servicio de Proponent Consulting. &copy; 2026 Proponent Logistics LLC</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const ref=new URLSearchParams(location.search).get('r');
+if(/^J\d{1,9}$/.test(ref||'')){$('rv').textContent=ref;$('r').hidden=false}
+fetch('https://prslslqotigbcenrozgb.supabase.co/functions/v1/jorge/pago').then(r=>r.json()).then(p=>{
+  if(!p.account)throw 0;
+  $('t').textContent=p.monto+' pesos, '+Math.floor(p.monto/p.dia)+' días de Jorge';$('m').textContent='Pase los '+p.monto+' pesos';$('e').hidden=true;
+  for(const[l,v]of[['Banco',p.bank],['Tipo de cuenta',p.type],['Número de cuenta',p.account],['A nombre de',p.name]])if(v){const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=l;b.textContent=v;$('d').append(a,b)}
+  $('c').hidden=false;$('c').onclick=()=>navigator.clipboard.writeText(p.account).then(()=>$('c').textContent='Copiado',()=>$('c').textContent='Mantenga el dedo sobre el número para copiarlo');
+}).catch(()=>$('e').textContent='Los datos de pago no están disponibles ahora. Escríbale a Jorge "hablar con una persona".');
+}
+</script>
+</body>
+</html>

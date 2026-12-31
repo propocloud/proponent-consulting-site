@@ -21,7 +21,7 @@ ol{padding-left:22px;margin:26px 0 0}li{margin:8px 0}
 <button id="c" type="button" hidden>Copiar el número de cuenta</button>
 <ol>
 <li><span id="m">Pase el dinero</span> desde la aplicación de su banco.</li>
-<li id="r" hidden>En el comentario o concepto de la transferencia escriba <strong id="rv"></strong>. Así sabemos que el pago es suyo.</li>
+<li>En la descripción o concepto de la transferencia escriba <strong>su número de WhatsApp</strong>. Así sabemos que el pago es suyo.</li>
 <li>Vuelva al WhatsApp y escríbale a Jorge "ya pagué", con el monto y el nombre de quien hizo la transferencia.</li>
 <li>El pago se revisa en el banco. No mande su clave ni su número de tarjeta.</li>
 </ol>
@@ -30,8 +30,6 @@ ol{padding-left:22px;margin:26px 0 0}li{margin:8px 0}
 <script>
 {
 const $=i=>document.getElementById(i);
-const ref=new URLSearchParams(location.search).get('r');
-if(/^J\d{1,9}$/.test(ref||'')){$('rv').textContent=ref;$('r').hidden=false}
 fetch('https://prslslqotigbcenrozgb.supabase.co/functions/v1/jorge/pago').then(r=>r.json()).then(p=>{
   if(!p.account)throw 0;
   $('t').textContent=p.monto+' pesos, '+Math.floor(p.monto/p.dia)+' días de Jorge';$('m').textContent='Pase los '+p.monto+' pesos';$('e').hidden=true;
